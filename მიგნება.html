@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>მიგნება</title>
+<meta name="claude:search" content="ქართული საძიებო საწყისი გვერდი. ჩაწერეთ საკითხი და შედეგები ახალ ჩანართში გაიხსნება. აქვს ძიების ისტორია და სწრაფი ბმულები.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#12302b;--mute:#55706a;--line:#c5d5d0;--acc:#0f766e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1d1b;--card:#172a27;--ink:#e6f1ee;--mute:#9bb5ae;--line:#2d4641;--acc:#5eead4}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1d1b;--card:#172a27;--ink:#e6f1ee;--mute:#9bb5ae;--line:#2d4641;--acc:#5eead4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:14vh 20px 40px;text-align:center}
+h1{font-size:clamp(2.8rem,13vw,4.6rem);margin:0 0 24px;color:var(--acc);letter-spacing:-.02em}
+.bar{display:flex;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:40px;padding:6px}
+.bar:focus-within{border-color:var(--acc)}
+input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;padding:8px 16px;outline:0}
+a,button{font:inherit;cursor:pointer;text-decoration:none}
+.go{background:var(--acc);color:var(--bg);border-radius:30px;padding:8px 22px;font-weight:700}
+nav,#hist{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+nav a,#hist a{color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{margin-top:12px;background:none;border:0;color:var(--mute);text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1>მიგნება</h1>
+<div class="bar">
+<input id="q" type="search" placeholder="რას ეძებთ?" aria-label="საძიებო სიტყვა" autocomplete="off">
+<a class="go" id="go" target="_blank" rel="noopener">ძებნა</a>
+</div>
+<nav>
+<a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+<a href="https://ka.wikipedia.org" target="_blank" rel="noopener">ვიკიპედია</a>
+<a href="https://translate.google.com" target="_blank" rel="noopener">თარგმანი</a>
+<a href="https://mail.google.com" target="_blank" rel="noopener">ფოსტა</a>
+<a href="https://www.google.com/maps" target="_blank" rel="noopener">რუკა</a>
+</nav>
+<div id="hist"></div>
+<button id="clear" hidden>ისტორიის გასუფთავება</button>
+</main>
+<script>
+const q=document.getElementById('q'),go=document.getElementById('go'),box=document.getElementById('hist'),clr=document.getElementById('clear');
+const url=s=>'https://www.google.com/search?q='+encodeURIComponent(s);
+let h=[];try{h=JSON.parse(localStorage.getItem('h'))||[]}catch(e){}
+function save(){try{localStorage.setItem('h',JSON.stringify(h))}catch(e){}}
+function draw(){box.textContent='';h.forEach(s=>{const a=document.createElement('a');a.textContent=s;a.href=url(s);a.target='_blank';a.rel='noopener';box.append(a)});clr.hidden=!h.length}
+q.oninput=()=>{const s=q.value.trim();s?go.href=url(s):go.removeAttribute('href')};
+go.onclick=()=>{const s=q.value.trim();if(!s){q.focus();return}h=[s,...h.filter(x=>x!==s)].slice(0,6);save();setTimeout(draw)};
+q.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){q.oninput();go.click()}};
+clr.onclick=()=>{h=[];save();draw()};
+draw();
+</script>
+</body>
+</html>
